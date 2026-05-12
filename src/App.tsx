@@ -54,7 +54,7 @@ const IMAGES = {
   risotto: '/Comida 9.jpeg',
   salad: '/Comida 10.jpeg',
   bar_vibe: '/Interior 4.jpeg',
-  location_photo: '/Puerta 2.jpeg'
+  location_photo: '/Ubicacion.png'
 };
 
 const SOCIAL_LINKS = {
@@ -553,12 +553,12 @@ export default function App() {
 
             <div className="relative group">
               <div className="aspect-square bg-barbaro-cream/10 rounded-sm overflow-hidden relative border border-barbaro-gold/20 shadow-2xl">
-                 <img 
-                   src={IMAGES.location_photo} 
-                   alt="Location Context" 
-                   className="w-full h-full object-cover opacity-60 grayscale group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-1000"
-                   referrerPolicy="no-referrer"
-                 />
+                  <img 
+                    src={IMAGES.location_photo} 
+                    alt="Mapa de ubicación Barbaro Bar" 
+                    className="w-full h-full object-cover transition-all duration-500"
+                    referrerPolicy="no-referrer"
+                  />
                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div className="w-16 h-16 bg-barbaro-accent rounded-full animate-ping opacity-20"></div>
                  </div>
