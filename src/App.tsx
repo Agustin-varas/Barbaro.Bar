@@ -54,7 +54,7 @@ const IMAGES = {
   risotto: '/Comida 9.jpeg',
   salad: '/Comida 10.jpeg',
   bar_vibe: '/Interior 4.jpeg',
-  location_photo: '/Ubicacion.png'
+  location_photo: '/ubicacion_1.png'
 };
 
 const SOCIAL_LINKS = {
@@ -148,7 +148,7 @@ export default function App() {
               <button className="absolute top-8 right-6 text-barbaro-cream" onClick={() => setIsMenuOpen(false)}>
                 <X size={40} />
               </button>
-              
+
               <div className="flex gap-6 mb-10">
                 {languages.map((lang) => (
                   <button 
@@ -282,7 +282,7 @@ export default function App() {
       </section>
 
       {/* Menu Highlights Section */}
-      <section id="menu" className="py-24 bg-barbaro-wood text-barbaro-cream">
+      <section id="menu" className="py-24 bg-barbaro-wood text-barbaro-cream transition-colors duration-500">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8 text-center md:text-left">
             <div>
@@ -398,7 +398,7 @@ export default function App() {
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.1 }}
-                    className="relative group bg-white/5 p-4 rounded-sm border border-white/10"
+                    className="relative group bg-barbaro-surface/5 p-4 rounded-sm border border-white/10"
                   >
                     <img 
                       src={img} 
@@ -416,7 +416,7 @@ export default function App() {
 
 
       {/* Events & Art Section */}
-      <section id="eventos" className="py-24 bg-white relative">
+      <section id="eventos" className="py-24 bg-barbaro-surface relative">
         <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
           <div className="relative">
             <div className="grid grid-cols-2 gap-4">
@@ -475,7 +475,7 @@ export default function App() {
           <h2 className="text-sm font-display uppercase tracking-[0.3em] text-barbaro-gold mb-4">{t('reservations.badge')}</h2>
           <h3 className="text-5xl font-serif mb-12 text-barbaro-wood">{t('reservations.title')}</h3>
           
-          <form className="bg-white p-8 md:p-12 shadow-2xl rounded-sm text-left grid grid-cols-1 md:grid-cols-2 gap-6" onSubmit={(e) => e.preventDefault()}>
+          <form className="bg-barbaro-surface p-8 md:p-12 shadow-2xl rounded-sm text-left grid grid-cols-1 md:grid-cols-2 gap-6" onSubmit={(e) => e.preventDefault()}>
             <div className="space-y-2">
               <label className="text-xs font-display uppercase tracking-widest text-barbaro-wood/50">{t('reservations.form.name')}</label>
               <input type="text" className="w-full border-b border-barbaro-gold/30 py-2 focus:border-barbaro-gold outline-none font-light" placeholder="Juan Perez" />
@@ -513,7 +513,7 @@ export default function App() {
       </section>
 
       {/* Location Section */}
-      <section id="ubicacion" className="py-24 bg-barbaro-wood text-barbaro-cream overflow-hidden">
+      <section id="ubicacion" className="py-24 bg-barbaro-wood text-barbaro-cream overflow-hidden transition-colors duration-500">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
@@ -552,15 +552,15 @@ export default function App() {
             </div>
 
             <div className="relative group">
-              <div className="aspect-square bg-barbaro-cream/10 rounded-sm overflow-hidden relative border border-barbaro-gold/20 shadow-2xl">
+              <div className="aspect-square bg-barbaro-cream/10 rounded-sm overflow-hidden relative border border-barbaro-gold/20 shadow-2xl flex items-center justify-center">
                   <img 
                     src={IMAGES.location_photo} 
                     alt="Mapa de ubicación Barbaro Bar" 
-                    className="w-full h-full object-cover transition-all duration-500"
+                    className="w-full h-full object-cover object-center transition-all duration-500"
                     referrerPolicy="no-referrer"
                   />
                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-16 h-16 bg-barbaro-accent rounded-full animate-ping opacity-20"></div>
+                    <div className="w-16 h-16 bg-barbaro-accent rounded-full animate-ping opacity-30"></div>
                  </div>
               </div>
             </div>

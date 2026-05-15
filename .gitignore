@@ -1,11 +1,36 @@
+# dependencies
 node_modules/
+/.pnp
+.pnp.js
+
+# testing
+coverage/
+
+# production
 build/
 dist/
-coverage/
+
+# misc
 .DS_Store
 *.log
-.env*
-!.env.example
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Content folder (Original assets)
 Barbaro Bar Contenido/
+
+# IDEs
 .vscode/
 .idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vercel/Netlify
+.vercel
+.netlify
