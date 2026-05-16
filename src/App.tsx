@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { supabase } from './supabase';
 import './i18n';
 
 // Images mapping
@@ -68,6 +69,58 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showFullMenu, setShowFullMenu] = useState(false);
+
+  // Form State
+  const [formData, setFormData] = useState({
+    nombre: '',
+    email: '',
+    fecha: '',
+    hora: '12:00 (Almuerzo)',
+    mensaje: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+
+  const handleReservationSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus('idle');
+
+    try {
+      const { error } = await supabase
+        .from('reservas')
+        .insert([
+          {
+            nombre: formData.nombre,
+            email: formData.email,
+            fecha: formData.fecha,
+            hora: formData.hora,
+            mensaje: formData.mensaje
+          }
+        ]);
+
+      if (error) throw error;
+      
+      setSubmitStatus('success');
+      setFormData({
+        nombre: '',
+        email: '',
+        fecha: '',
+        hora: '12:00 (Almuerzo)',
+        mensaje: ''
+      });
+      
+      // Ocultar el mensaje de éxito después de 5 segundos
+      setTimeout(() => {
+        setSubmitStatus('idle');
+      }, 5000);
+    } catch (error) {
+      console.error('Error inserting reservation:', error);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -475,36 +528,82 @@ export default function App() {
           <h2 className="text-sm font-display uppercase tracking-[0.3em] text-barbaro-gold mb-4">{t('reservations.badge')}</h2>
           <h3 className="text-5xl font-serif mb-12 text-barbaro-wood">{t('reservations.title')}</h3>
           
-          <form className="bg-barbaro-surface p-8 md:p-12 shadow-2xl rounded-sm text-left grid grid-cols-1 md:grid-cols-2 gap-6" onSubmit={(e) => e.preventDefault()}>
+          <form className="bg-barbaro-surface p-8 md:p-12 shadow-2xl rounded-sm text-left grid grid-cols-1 md:grid-cols-2 gap-6" onSubmit={handleReservationSubmit}>
             <div className="space-y-2">
               <label className="text-xs font-display uppercase tracking-widest text-barbaro-wood/50">{t('reservations.form.name')}</label>
-              <input type="text" className="w-full border-b border-barbaro-gold/30 py-2 focus:border-barbaro-gold outline-none font-light" placeholder="Juan Perez" />
+              <input 
+                type="text" 
+                required
+                className="w-full border-b border-barbaro-gold/30 py-2 focus:border-barbaro-gold outline-none font-light" 
+                placeholder="Juan Perez" 
+                value={formData.nombre}
+                onChange={(e) => setFormData({...formData, nombre: e.target.value})}
+              />
             </div>
             <div className="space-y-2">
               <label className="text-xs font-display uppercase tracking-widest text-barbaro-wood/50">{t('reservations.form.email')}</label>
-              <input type="email" className="w-full border-b border-barbaro-gold/30 py-2 focus:border-barbaro-gold outline-none font-light" placeholder="juan@ejemplo.com" />
+              <input 
+                type="email" 
+                required
+                className="w-full border-b border-barbaro-gold/30 py-2 focus:border-barbaro-gold outline-none font-light" 
+                placeholder="juan@ejemplo.com" 
+                value={formData.email}
+                onChange={(e) => setFormData({...formData, email: e.target.value})}
+              />
             </div>
             <div className="space-y-2">
               <label className="text-xs font-display uppercase tracking-widest text-barbaro-wood/50">{t('reservations.form.date')}</label>
-              <input type="date" className="w-full border-b border-barbaro-gold/30 py-2 focus:border-barbaro-gold outline-none font-light uppercase text-sm" />
+              <input 
+                type="date" 
+                required
+                className="w-full border-b border-barbaro-gold/30 py-2 focus:border-barbaro-gold outline-none font-light uppercase text-sm bg-transparent" 
+                value={formData.fecha}
+                onChange={(e) => setFormData({...formData, fecha: e.target.value})}
+              />
             </div>
             <div className="space-y-2">
               <label className="text-xs font-display uppercase tracking-widest text-barbaro-wood/50">{t('reservations.form.time')}</label>
-              <select className="w-full border-b border-barbaro-gold/30 py-2 focus:border-barbaro-gold outline-none font-light bg-transparent">
-                <option>12:00 (Almuerzo)</option>
-                <option>13:30 (Almuerzo)</option>
-                <option>20:00 (Cena)</option>
-                <option>21:30 (Cena)</option>
-                <option>22:30 (Cena)</option>
+              <select 
+                className="w-full border-b border-barbaro-gold/30 py-2 focus:border-barbaro-gold outline-none font-light bg-transparent"
+                value={formData.hora}
+                onChange={(e) => setFormData({...formData, hora: e.target.value})}
+              >
+                <option value="12:00 (Almuerzo)">12:00 (Almuerzo)</option>
+                <option value="13:30 (Almuerzo)">13:30 (Almuerzo)</option>
+                <option value="20:00 (Cena)">20:00 (Cena)</option>
+                <option value="21:30 (Cena)">21:30 (Cena)</option>
+                <option value="22:30 (Cena)">22:30 (Cena)</option>
               </select>
             </div>
             <div className="space-y-2 md:col-span-2">
               <label className="text-xs font-display uppercase tracking-widest text-barbaro-wood/50">{t('reservations.form.message')}</label>
-              <textarea className="w-full border-b border-barbaro-gold/30 py-2 focus:border-barbaro-gold outline-none font-light resize-none" rows={3}></textarea>
+              <textarea 
+                className="w-full border-b border-barbaro-gold/30 py-2 focus:border-barbaro-gold outline-none font-light resize-none" 
+                rows={3}
+                value={formData.mensaje}
+                onChange={(e) => setFormData({...formData, mensaje: e.target.value})}
+              ></textarea>
             </div>
+            
+            {submitStatus === 'success' && (
+              <div className="md:col-span-2 bg-green-900/20 border border-green-500/50 text-green-500 p-4 rounded-sm text-center">
+                ¡Reserva enviada con éxito! Te contactaremos pronto.
+              </div>
+            )}
+            
+            {submitStatus === 'error' && (
+              <div className="md:col-span-2 bg-red-900/20 border border-red-500/50 text-red-500 p-4 rounded-sm text-center">
+                Hubo un error al enviar la reserva. Por favor intenta nuevamente.
+              </div>
+            )}
+
             <div className="md:col-span-2 pt-6">
-              <button className="w-full bg-barbaro-wood text-barbaro-cream py-4 font-display font-medium uppercase tracking-[0.2em] hover:bg-barbaro-gold hover:text-barbaro-wood transition-all duration-500 shadow-lg">
-                {t('reservations.form.submit')}
+              <button 
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full bg-barbaro-wood text-barbaro-cream py-4 font-display font-medium uppercase tracking-[0.2em] hover:bg-barbaro-gold hover:text-barbaro-wood transition-all duration-500 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? 'Enviando...' : t('reservations.form.submit')}
               </button>
               <p className="text-[10px] text-center mt-4 text-barbaro-wood/40 uppercase tracking-widest">{t('reservations.form.notice')}</p>
             </div>
